@@ -1,0 +1,19 @@
+#include "YEEP144.h"
+#include "YEEP144_DebugUART.h"
+#include "YEEP144_IRLED.h"
+
+int main(void)
+{
+	YEEP144_Init();
+    YEEP144_DebugUART_Init();
+    YEEP144_IRLED_Init();
+
+    while (1)
+    {
+        YEEP144_IRLED_On();
+        HAL_Delay(1000);
+
+        YEEP144_IRLED_Off();
+        HAL_Delay(1000);
+    }
+}
