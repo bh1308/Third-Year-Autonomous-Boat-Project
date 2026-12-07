@@ -1,0 +1,51 @@
+#include "YEEP144.h"
+#include "YEEP144_DebugUART.h"
+#include "stm32h563xx.h"
+#include "stm32h5xx_hal.h"
+#include "YEEP144_OPT101.h"
+#include "YEEP144_IRLED.h"
+
+#define ADC_MAX_VALUE 4095.0f
+#define ADC_VREF      3.3f
+
+int main(void)
+{
+    uint32_t lightOn;
+    uint32_t lightOff;
+
+    float voltageOn;
+    float voltageOff;
+
+    YEEP144_Init();
+    YEEP144_DebugUART_Init();
+    YEEP144_OPT101_Init();
+    YEEP144_IRLED_Init();
+
+    while (1)
+    {
+        // LED ON
+        YEEP144_IRLED_On();
+        HAL_Delay(100);
+
+        lightOn = YEEP144_OPT101_GetReading();
+
+        // LED OFF
+        YEEP144_IRLED_Off();
+        HAL_Delay(100);
+
+        lightOff = YEEP144_OPT101_GetReading();
+
+        // Convert ADC readings into voltages
+        voltageOn = ((float)lightOn * ADC_VREF) / ADC_MAX_VALUE;
+        voltageOff = ((float)lightOff * ADC_VREF) / ADC_MAX_VALUE;
+
+        // Print results
+        YEEP144_DebugUART_printf(
+            "LED ON: ADC %lu | %.3f V | LED OFF: ADC %lu | %.3f V\r\n",
+            (unsigned long)lightOn, voltageOn,
+            (unsigned long)lightOff, voltageOff
+        );
+
+        HAL_Delay(800);
+    }
+}
