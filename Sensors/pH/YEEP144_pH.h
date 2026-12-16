@@ -4,6 +4,6 @@
 #include <stdint.h>
 
 void YEEP144_PH_Init(void);
-uint32_t YEEP144_PH_GetReading(void);
+uint16_t YEEP144_PH_GetReading(void);
 
 #endif
