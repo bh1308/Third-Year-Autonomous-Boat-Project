@@ -1,0 +1,42 @@
+#include "YEEP144.h"
+#include "YEEP144_DebugUART.h"
+#include "YEEP144_PH.h"
+
+#define ADC_MAX_VALUE 4095.0f
+#define ADC_VREF      3.3f
+
+#define PH7_VOLTAGE   1.500f
+#define PH4_VOLTAGE   2.032f
+
+int main(void){
+
+    uint16_t phReading;
+    float voltage;
+    float pH;
+
+    YEEP144_Init();
+    YEEP144_DebugUART_Init();
+    YEEP144_PH_Init();
+
+    while (1){
+
+        // Read analogue voltage
+        phReading = YEEP144_PH_GetReading();
+
+        if (phReading != UINT16_MAX){
+
+            // Convert ADC reading to voltage
+            voltage = ((float)phReading * ADC_VREF) / ADC_MAX_VALUE;
+
+            // Calculate pH using two-point calibration
+            pH = 7.0f - 3.0f * (voltage - PH7_VOLTAGE)
+                               / (PH4_VOLTAGE - PH7_VOLTAGE);
+
+            YEEP144_DebugUART_printf(
+                "ADC: %u | Voltage: %.3f V | pH: %.2f\r\n",
+                phReading, voltage, pH);
+        }
+
+        HAL_Delay(1000);
+    }
+}
