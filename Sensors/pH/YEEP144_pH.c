@@ -1,4 +1,3 @@
-
 #include "YEEP144.h"
 #include "YEEP144_Pinout.h"
 #include "YEEP144_PH.h"
@@ -31,7 +30,7 @@ void YEEP144_PH_Init(void){
     __HAL_RCC_ADC_CLK_ENABLE();
 
     // Configure and initialise the ADC peripheral
-    hadcPH.Instance = PH_ADC;
+    hadcPH.Instance = ADC1;
     hadcPH.Init.ClockPrescaler = ADC_CLOCK_ASYNC_DIV1;
     hadcPH.Init.Resolution = ADC_RESOLUTION_12B;
     hadcPH.Init.DataAlign = ADC_DATAALIGN_RIGHT;
@@ -71,7 +70,7 @@ uint16_t YEEP144_PH_GetReading(void){
 
     ADC_ChannelConfTypeDef sConfig = {0};
 
-    sConfig.Channel = PH_ADC_CHANNEL;
+    sConfig.Channel = ADC_CHANNEL_3;
     sConfig.Rank = ADC_REGULAR_RANK_1;
     sConfig.SamplingTime = ADC_SAMPLETIME_247CYCLES_5;
     sConfig.SingleDiff = ADC_SINGLE_ENDED;
